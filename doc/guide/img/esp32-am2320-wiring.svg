@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <style>
+    .lbl { font-size: 15px; fill: #1a2420; font-weight: 600; }
+    .lbl-sm { font-size: 12.5px; fill: #55635d; }
+    .lbl-pin { font-size: 13px; fill: #1a2420; font-weight: 700; font-family: ui-monospace, 'SF Mono', Consolas, monospace; }
+    .lbl-title { font-size: 20px; fill: #1a2420; font-weight: 800; }
+    .lbl-note { font-size: 12.5px; fill: #8a958f; }
+    .pad { stroke: #2a3530; stroke-width: 1.5; }
+    .pad-dim { fill: #d7ddd9; stroke: #b7c0ba; stroke-width: 1; }
+    .wire { fill: none; stroke-width: 3; stroke-linecap: round; }
+  </style>
+
+  <rect x="0" y="0" width="860" height="520" fill="#f7f5f0"/>
+
+  <text x="430" y="38" text-anchor="middle" class="lbl-title">ESP32 WROOM DevKit ↔ AM2320 배선</text>
+  <text x="430" y="60" text-anchor="middle" class="lbl-note">4개 핀만 연결하면 됩니다 (I2C) — 보드 실크스크린은 제조사마다 다를 수 있으니 GPIO 번호로 확인하세요</text>
+
+  <!-- ESP32 board -->
+  <g>
+    <rect x="60" y="110" width="230" height="330" rx="14" fill="#2f3b36" stroke="#17201c" stroke-width="2"/>
+    <rect x="150" y="94" width="50" height="22" rx="4" fill="#c9cfca" stroke="#8a958f" stroke-width="1.5"/>
+    <text x="175" y="109" text-anchor="middle" class="lbl-sm" fill="#3a4540">USB</text>
+    <rect x="95" y="150" width="160" height="90" rx="6" fill="#1b2320" stroke="#0d1210"/>
+    <text x="175" y="190" text-anchor="middle" class="lbl" fill="#e7ebe8">ESP32-WROOM-32</text>
+    <text x="175" y="210" text-anchor="middle" class="lbl-sm" fill="#9aa6a1">모듈(안테나 포함)</text>
+    <text x="175" y="270" text-anchor="middle" class="lbl-sm" fill="#c9cfca">DevKit 보드 (예시)</text>
+
+    <!-- dimmed unlabeled pins (left edge, decorative — indicates "more pins exist, not all shown") -->
+    <g class="pad-dim">
+      <circle cx="60" cy="300" r="5"/>
+      <circle cx="60" cy="320" r="5"/>
+      <circle cx="60" cy="340" r="5"/>
+      <circle cx="60" cy="360" r="5"/>
+      <circle cx="60" cy="380" r="5"/>
+      <circle cx="60" cy="400" r="5"/>
+    </g>
+    <text x="60" y="422" text-anchor="middle" class="lbl-note">기타 GPIO</text>
+
+    <!-- highlighted pins used, right edge -->
+    <circle cx="290" cy="300" r="6" fill="#e0453f" class="pad"/>
+    <circle cx="290" cy="340" r="6" fill="#3a3f45" class="pad"/>
+    <circle cx="290" cy="380" r="6" fill="#3d7fd6" class="pad"/>
+    <circle cx="290" cy="420" r="6" fill="#2fa563" class="pad"/>
+
+    <text x="305" y="290" class="lbl-pin">3V3</text>
+    <text x="305" y="330" class="lbl-pin">GND</text>
+    <text x="305" y="370" class="lbl-pin">GPIO21 (SDA)</text>
+    <text x="305" y="410" class="lbl-pin">GPIO22 (SCL)</text>
+  </g>
+
+  <!-- AM2320 module -->
+  <g>
+    <rect x="640" y="190" width="150" height="150" rx="10" fill="#3a4540" stroke="#17201c" stroke-width="2"/>
+    <circle cx="715" cy="235" r="24" fill="#1b2320" stroke="#0d1210"/>
+    <text x="715" y="240" text-anchor="middle" class="lbl-sm" fill="#c9cfca">AM2320</text>
+    <text x="715" y="430" text-anchor="middle" class="lbl">AM2320 온습도 센서</text>
+
+    <circle cx="640" cy="300" r="6" fill="#e0453f" class="pad"/>
+    <circle cx="640" cy="330" r="6" fill="#3a3f45" class="pad"/>
+    <circle cx="640" cy="360" r="6" fill="#3d7fd6" class="pad"/>
+    <circle cx="640" cy="390" r="6" fill="#2fa563" class="pad"/>
+
+    <text x="625" y="290" text-anchor="end" class="lbl-pin">VDD</text>
+    <text x="625" y="320" text-anchor="end" class="lbl-pin">GND</text>
+    <text x="625" y="350" text-anchor="end" class="lbl-pin">SDA</text>
+    <text x="625" y="380" text-anchor="end" class="lbl-pin">SCL</text>
+  </g>
+
+  <!-- wires -->
+  <path d="M 296 300 C 420 300, 420 300, 634 300" class="wire" stroke="#e0453f"/>
+  <path d="M 296 340 C 420 340, 420 330, 634 330" class="wire" stroke="#3a3f45"/>
+  <path d="M 296 380 C 420 380, 420 360, 634 360" class="wire" stroke="#3d7fd6"/>
+  <path d="M 296 420 C 460 420, 460 390, 634 390" class="wire" stroke="#2fa563"/>
+
+  <!-- legend / caveat box -->
+  <rect x="40" y="452" width="780" height="54" rx="8" fill="#eef1ee" stroke="#d7ddd9"/>
+  <text x="56" y="472" class="lbl-sm" fill="#55635d">⚠ 핀의 물리적 위치는 보드마다 다릅니다 — 이 그림은 "어떤 GPIO에 무엇을 연결하는지"만 보여주는 예시입니다.</text>
+  <text x="56" y="492" class="lbl-sm" fill="#55635d">배선 전 보드 실크스크린에서 3V3 / GND / 21 / 22 표기를 직접 확인하세요. SDA·SCL 핀 번호는 secrets.py에서 변경 가능합니다.</text>
+</svg>
