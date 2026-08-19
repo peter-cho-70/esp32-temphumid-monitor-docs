@@ -11,6 +11,7 @@
 - 클라이언트 핵심 로직 단위 테스트 통과 — AM2320 CRC16/파싱(정상·음수온도·CRC오류), 로컬 큐 append/trim/remove, 재전송 성공/실패/부분성공 시나리오 (하드웨어 없이 스텁 모듈로 검증)
 - ESP32 ↔ AM2320 배선도(SVG) 작성 및 `client/README.md`에 삽입
 - 로컬 문서 구조 정리(`docs/STATUS.md`, `docs/DEVLOG.md`, `docs/spec/`, `docs/guide/`) 및 공개 문서 사이트 발행
+- 소스코드를 `peter-cho-70/clientserver`(비공개 저장소)에 최초 푸시
 
 ## 🚧 진행 중
 

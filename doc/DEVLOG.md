@@ -13,3 +13,9 @@
 - **추가/변경**: 로컬 `docs/` 구조 정리(`STATUS.md`, `DEVLOG.md`, `spec/`, `guide/`) — 루트에 있던 설계서 2건을 `docs/spec/`으로 이동. ESP32 WROOM DevKit ↔ AM2320 배선 연결 관계를 보여주는 SVG 다이어그램 제작해 `client/README.md`와 공개 문서 사이트 가이드에 삽입. `esp32-temphumid-monitor-docs` 공개 저장소 생성, GitHub Pages 배포, 허브(`peter-cho-70.github.io`)에 카드 등록.
 - **버그 수정**: 없음.
 - **이슈/막힌 점**: 문서 뷰어(`doc/viewer.html`)가 마크다운 이미지 문법(`![alt](url)`)을 지원하지 않는 자체 제작 렌더러여서, 배선도 이미지를 넣기 위해 공용 템플릿(`~/.claude/templates/project-docs-site/doc/viewer.html`)에 이미지 블록/인라인 렌더링 지원을 추가 — 향후 다른 프로젝트 문서 사이트에서도 그대로 이미지 삽입 가능해짐.
+
+## 2026-08-19 — 소스코드 저장소 푸시
+
+- **추가/변경**: 로컬 프로젝트를 git 저장소로 초기화해 `peter-cho-70/clientserver`(비공개)에 최초 푸시. 공개 문서 사이트 README에 소스 저장소 위치를 텍스트로 명시(비공개 저장소라 하이퍼링크 대신 저장소명만 표기 — `stt-docs` 등 기존 프로젝트와 동일한 관행).
+- **버그 수정**: 없음.
+- **이슈/막힌 점**: 없음.
